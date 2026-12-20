@@ -112,8 +112,8 @@ print(f"{name} is {age} years old")
 print(name * 3)
             """,
             """
-4
-Ninjazz
+7
+NINJAZZ
 Ninjazz from Lucknow
 Ninjazz is 20 years old
 NinjazzNinjazzNinjazz
@@ -509,70 +509,401 @@ match color:
 FOR_LOOPS = {
     "slug": "for-loops",
     "title": "For loops",
-    "blurb": "Repeat something a known number of times.",
-    "body": """
-        <p>A <code>for</code> loop walks through a sequence.
-        <code>range(1, 4)</code> gives 1, 2, 3 (the end is not included).</p>
-        <pre>for i in range(1, 4):
-    print(i)
+    "blurb": "Repeat code for every item in a sequence.",
+    "body": (
+        """
+        <p>A <code>for</code> loop repeats a block of code once for each item in a sequence,
+        such as a range of numbers, the letters of a string, or the items of a list.
+        Use it when you know how many times to repeat, or when you have a collection to go through.</p>
+        <pre>for item in sequence:
+    # this indented code runs once per item</pre>
+        <p><code>item</code> is the loop variable. It holds the current value in each round.
+        As with <code>if</code>, the indented lines belong to the loop.</p>
+        """
+        + example(
+            "range(): counting with numbers",
+            "<code>range(stop)</code> counts from 0 up to, but not including, stop. "
+            "<code>range(start, stop)</code> picks the start, and "
+            "<code>range(start, stop, step)</code> picks the jump size. "
+            "A negative step counts down. Here <code>list()</code> is used only to show the numbers.",
+            """
+print(list(range(5)))
+print(list(range(1, 6)))
+print(list(range(0, 10, 2)))
+print(list(range(5, 0, -1)))
+            """,
+            """
+[0, 1, 2, 3, 4]
+[1, 2, 3, 4, 5]
+[0, 2, 4, 6, 8]
+[5, 4, 3, 2, 1]
+            """,
+        )
+        + example(
+            "Looping over strings and lists",
+            "A string is a sequence of letters and a list is a sequence of items, "
+            "so a <code>for</code> loop can walk through either one directly.",
+            """
+for letter in "code":
+    print(letter)
 
+fruits = ["apple", "mango", "kiwi"]
+for fruit in fruits:
+    print(fruit.upper())
+            """,
+            """
+c
+o
+d
+e
+APPLE
+MANGO
+KIWI
+            """,
+        )
+        + example(
+            "The accumulator pattern",
+            "Start a variable before the loop, then update it inside the loop. "
+            "<code>total += n</code> is a short way to write <code>total = total + n</code>. "
+            "This pattern is how you add up, count and average.",
+            """
+numbers = [4, 8, 15, 16]
 total = 0
-for x in [5, 10, 15]:
-    total = total + x
-print(total)</pre>
-        <p>The second loop shows a common pattern: start a total at 0,
-        then add to it each time around.</p>
-    """,
+count = 0
+for n in numbers:
+    total += n
+    if n > 10:
+        count += 1
+print(total)
+print(count)
+print(total / len(numbers))
+            """,
+            """
+43
+2
+10.75
+            """,
+        )
+        + example(
+            "Getting the position with enumerate",
+            "<code>enumerate()</code> gives you the position and the item together, "
+            "so you do not need a separate counter. <code>start=1</code> makes it count from 1.",
+            """
+names = ["Asha", "Ravi", "Meera"]
+for position, name in enumerate(names, start=1):
+    print(position, name)
+            """,
+            """
+1 Asha
+2 Ravi
+3 Meera
+            """,
+        )
+        + example(
+            "break and continue",
+            "<code>continue</code> skips the rest of this round and jumps to the next item. "
+            "<code>break</code> stops the whole loop immediately.",
+            """
+for n in range(1, 10):
+    if n % 2 == 0:
+        continue
+    if n > 7:
+        break
+    print(n)
+            """,
+            """
+1
+3
+5
+7
+            """,
+        )
+        + example(
+            "Loops inside loops",
+            "A loop inside another loop runs completely for every round of the outer loop. "
+            "Here the outer loop picks a number and the inner loop multiplies it by 1, 2 and 3.",
+            """
+for a in range(1, 3):
+    for b in range(1, 4):
+        print(a, "x", b, "=", a * b)
+            """,
+            """
+1 x 1 = 1
+1 x 2 = 2
+1 x 3 = 3
+2 x 1 = 2
+2 x 2 = 4
+2 x 3 = 6
+            """,
+        )
+    ),
     "exercises": [
         exercise(
             "for-1", "Count up",
-            "Read <code>n</code>. Print the numbers from 1 to n, one per line.",
-            "n = int(input())\n",
+            "Follow the steps in the comments.",
+            """# 1. Read n as a whole number
+# 2. Loop through the numbers from 1 to n
+# 3. Print each number on its own line
+""",
             [case(["3"], "1\n2\n3"), case(["5"], "1\n2\n3\n4\n5")],
         ),
         exercise(
             "for-2", "Add them up",
-            "Read <code>n</code>. Print the sum of 1 to n.",
-            "n = int(input())\ntotal = 0\n# loop from 1 to n and add each number to total\n\nprint(total)\n",
+            "Follow the steps in the comments.",
+            """# 1. Read n as a whole number
+# 2. Create a variable called total and set it to 0
+# 3. Loop through the numbers from 1 to n
+# 4. Add each number to total
+# 5. After the loop ends, print total
+""",
             [case(["5"], "15"), case(["10"], "55"), case(["1"], "1")],
+        ),
+        exercise(
+            "for-3", "Multiplication table",
+            "Print the table of a number, from 1 to 10, in the format <code>2 x 1 = 2</code>.",
+            """# 1. Read a whole number n
+# 2. Loop i from 1 to 10
+# 3. In each round, print: n x i = <n times i>
+#    Example for n = 2: 2 x 1 = 2
+""",
+            [
+                case(["2"], "\n".join(f"2 x {i} = {2 * i}" for i in range(1, 11))),
+                case(["7"], "\n".join(f"7 x {i} = {7 * i}" for i in range(1, 11))),
+            ],
+        ),
+        exercise(
+            "for-4", "Count the vowels",
+            "The word will be all lowercase.",
+            """# 1. Read a word
+# 2. Create a variable called count and set it to 0
+# 3. Loop through each letter of the word
+# 4. If the letter is in "aeiou", add 1 to count
+# 5. Print count
+""",
+            [case(["education"], "5"), case(["rhythm"], "0"), case(["python"], "1")],
+        ),
+        exercise(
+            "for-5", "Star triangle",
+            "Print a triangle of stars with n rows. Row 1 has one star, row 2 has two, and so on.",
+            """# 1. Read n, the number of rows
+# 2. Loop row from 1 to n
+# 3. In each round, print the "*" character row times
+#    Hint: "*" * 3 gives ***
+""",
+            [case(["3"], "*\n**\n***"), case(["5"], "*\n**\n***\n****\n*****")],
+        ),
+        exercise(
+            "for-6", "Largest of n numbers",
+            "Do not use <code>max()</code>. The numbers are typed one per line.",
+            """# 1. Read n
+# 2. Create a variable named "largest" and store -1 in it
+# 3. Loop from 1 to n:
+#      read a whole number and store in "num"
+#      if it is bigger than largest, store it in largest
+# 4. Print largest
+""",
+            [
+                case(["3", "5", "9", "2"], "9"),
+                case(["4", "7", "3", "12", "8"], "12"),
+                case(["1", "6"], "6"),
+            ],
         ),
     ],
 }
-
 
 # ----- Lesson 5: While loops -------------------------------------------------
 
 WHILE_LOOPS = {
     "slug": "while-loops",
     "title": "While loops",
-    "blurb": "Repeat until something changes.",
-    "body": """
-        <p>A <code>while</code> loop repeats as long as its condition is true.
-        Something inside the loop must change, or it never stops.</p>
-        <pre>count = 3
-while count &gt; 0:
+    "blurb": "Repeat until a condition stops being true.",
+    "body": (
+        """
+        <p>A <code>while</code> loop repeats its block as long as a condition stays true.
+        Use it when you do not know in advance how many rounds you need.
+        (A <code>for</code> loop is better when you have a known list or count.)</p>
+        <p>Every <code>while</code> loop has three parts: a variable set up before the loop,
+        a condition checked before every round, and an update inside the loop that
+        moves the condition toward false.</p>
+        <pre>count = 1               # 1. set up
+while count &lt;= 3:      # 2. condition
     print(count)
-    count = count - 1</pre>
-        <p>Use <code>while True:</code> with <code>break</code> to stop from inside the loop.</p>
-    """,
+    count += 1          # 3. update</pre>
+        <p>If the update is missing, the condition never becomes false and the loop runs
+        forever. That is called an infinite loop. On this site it freezes the page,
+        so refresh the page if that happens.</p>
+        """
+        + example(
+            "A basic while loop",
+            "The condition is checked before each round. When it becomes false, "
+            "Python skips the loop and continues with the next unindented line.",
+            """
+count = 1
+while count <= 3:
+    print("Round", count)
+    count += 1
+print("Done")
+            """,
+            """
+Round 1
+Round 2
+Round 3
+Done
+            """,
+        )
+        + example(
+            "When you do not know the number of rounds",
+            "How many times can you double 100 before passing 1000? "
+            "You do not need to work it out. Let the loop count for you.",
+            """
+savings = 100
+months = 0
+while savings < 1000:
+    savings = savings * 2
+    months += 1
+print(months)
+print(savings)
+            """,
+            """
+4
+1600
+            """,
+        )
+        + example(
+            "Reading input until a stop signal",
+            "A stop value that ends a loop is called a sentinel. Read once before the loop, "
+            "then read again at the end of every round. "
+            "If the user types 5, 8, 2 and then -1, this is what runs.",
+            """
+total = 0
+number = int(input())
+while number >= 0:
+    total += number
+    number = int(input())
+print(total)
+            """,
+            "15",
+        )
+        + example(
+            "while True with break and continue",
+            "<code>while True</code> loops forever until a <code>break</code> runs. "
+            "<code>continue</code> jumps straight to the next round. "
+            "Update your variable <b>before</b> <code>continue</code>, "
+            "or the loop can get stuck.",
+            """
+attempts = 0
+while True:
+    attempts += 1
+    if attempts % 2 == 1:
+        continue
+    print("attempt", attempts)
+    if attempts >= 6:
+        break
+            """,
+            """
+attempt 2
+attempt 4
+attempt 6
+            """,
+        )
+        + example(
+            "Working with digits",
+            "<code>n % 10</code> gives the last digit and <code>n // 10</code> removes it. "
+            "A <code>while</code> loop can repeat this until no digits are left.",
+            """
+n = 4821
+digits = 0
+total = 0
+while n > 0:
+    total += n % 10
+    n = n // 10
+    digits += 1
+print(digits)
+print(total)
+            """,
+            """
+4
+15
+            """,
+        )
+    ),
     "exercises": [
         exercise(
             "whi-1", "Countdown",
-            "Read <code>n</code>. Count down from n to 1, one per line, "
-            "then print <code>Liftoff!</code>",
-            "n = int(input())\n",
+            "Follow the steps in the comments.",
+            """# 1. Read n as a whole number
+# 2. While n is greater than 0:
+#      print n
+#      subtract 1 from n
+# 3. After the loop, print Liftoff!
+""",
             [case(["3"], "3\n2\n1\nLiftoff!"), case(["1"], "1\nLiftoff!")],
         ),
         exercise(
             "whi-2", "Count until quit",
-            "Keep reading words until the word <code>quit</code> is entered. "
-            "Then print how many words came before it.",
-            "count = 0\n",
+            "Follow the steps in the comments.",
+            """# 1. Create a variable called count and set it to 0
+# 2. Read a word
+# 3. While the word is not "quit":
+#      add 1 to count
+#      read the next word
+# 4. Print count
+""",
             [
                 case(["a", "b", "quit"], "2"),
                 case(["quit"], "0"),
                 case(["x", "y", "z", "quit"], "3"),
             ],
+        ),
+        exercise(
+            "whi-3", "Sum of digits",
+            "Do not convert the number to text. Use <code>%</code> and <code>//</code>.",
+            """# 1. Read n as a whole number
+# 2. Create a variable called total and set it to 0
+# 3. While n is greater than 0:
+#      add the last digit (n % 10) to total
+#      remove the last digit: n = n // 10
+# 4. Print total
+""",
+            [case(["4821"], "15"), case(["7"], "7"), case(["1000"], "1"), case(["999"], "27")],
+        ),
+        exercise(
+            "whi-4", "Password retries",
+            "Keep asking until the password is <code>python123</code>.",
+            """# 1. Create a variable called attempts and set it to 0
+# 2. Repeat forever (while True):
+#      read a password from the user
+#      add 1 to attempts
+#      if the password is "python123", stop the loop with break
+# 3. Print: Access granted on attempt <attempts>
+""",
+            [
+                case(["abc", "hello", "python123"], "Access granted on attempt 3"),
+                case(["python123"], "Access granted on attempt 1"),
+            ],
+        ),
+        exercise(
+            "whi-5", "Double until target",
+            "Start at 1 and keep doubling. The result is the first value that reaches the target.",
+            """# 1. Read target as a whole number
+# 2. Create a variable called value and set it to 1
+# 3. While value is less than target, double value
+# 4. Print value
+""",
+            [case(["100"], "128"), case(["1000"], "1024"), case(["1"], "1")],
+        ),
+        exercise(
+            "whi-6", "Reverse a number",
+            "Build the reversed number one digit at a time.",
+            """# 1. Read n as a whole number
+# 2. Create a variable called reversed_n and set it to 0
+# 3. While n is greater than 0:
+#      take the last digit with n % 10
+#      put it at the end: reversed_n = reversed_n * 10 + last digit
+#      remove the last digit
+# 4. Print reversed_n
+""",
+            [case(["1234"], "4321"), case(["7"], "7"), case(["1200"], "21")],
         ),
     ],
 }
@@ -583,40 +914,217 @@ while count &gt; 0:
 FUNCTIONS = {
     "slug": "functions",
     "title": "Functions (def)",
-    "blurb": "Package code you can reuse.",
-    "body": """
-        <p>A function is a named block of code. <code>def</code> creates it,
-        parameters take input, and <code>return</code> sends a value back.</p>
-        <pre>def square(n):
-    return n * n
+    "blurb": "Package code you can name and reuse.",
+    "body": (
+        """
+        <p>A function is a named block of code that you write once and use many times.
+        <code>def</code> creates it, <b>parameters</b> are the inputs it needs,
+        and <code>return</code> sends a result back to the code that called it.</p>
+        <pre>def function_name(parameter1, parameter2):
+    # indented code runs when the function is called
+    return result</pre>
+        <p>Defining a function does not run it. The code inside only runs when you
+        <b>call</b> the function by writing its name with parentheses.</p>
+        """
+        + example(
+            "Defining and calling",
+            "Write the function once, then call it as many times as you like.",
+            """
+def greet():
+    print("Hello!")
 
-print(square(4))</pre>
-        <p><code>print</code> shows something on screen. <code>return</code> hands a value
-        back to the code that called the function. Most functions should return.</p>
-    """,
+greet()
+greet()
+            """,
+            """
+Hello!
+Hello!
+            """,
+        )
+        + example(
+            "Parameters",
+            "A parameter is a variable that receives a value when the function is called. "
+            "The value you pass in is called an argument.",
+            """
+def greet(name):
+    print("Hello,", name)
+
+greet("Ninjazz")
+greet("Ravi")
+            """,
+            """
+Hello, Ninjazz
+Hello, Ravi
+            """,
+        )
+        + example(
+            "return vs print",
+            "<code>return</code> hands a value back so you can store it or use it in maths. "
+            "<code>print</code> only shows text. A function with no <code>return</code> "
+            "gives back <code>None</code>.",
+            """
+def add(a, b):
+    return a + b
+
+result = add(2, 3)
+print(result)
+print(add(10, 5) * 2)
+
+def show(a, b):
+    print(a + b)
+
+x = show(2, 3)
+print(x)
+            """,
+            """
+5
+30
+5
+None
+            """,
+        )
+        + example(
+            "Default values and keyword arguments",
+            "A default value is used when the caller leaves that argument out. "
+            "You can also pass arguments by name, in any order.",
+            """
+def power(base, exponent=2):
+    return base ** exponent
+
+print(power(5))
+print(power(2, 3))
+print(power(exponent=4, base=2))
+            """,
+            """
+25
+8
+16
+            """,
+        )
+        + example(
+            "Functions that make decisions",
+            "Functions can return <code>True</code> or <code>False</code>, "
+            "and one function can call another.",
+            """
+def is_even(n):
+    return n % 2 == 0
+
+def describe(n):
+    if is_even(n):
+        return "even"
+    return "odd"
+
+print(is_even(10))
+print(describe(7))
+            """,
+            """
+True
+odd
+            """,
+        )
+        + example(
+            "Scope: variables inside a function",
+            "A variable created inside a function exists only while the function runs. "
+            "It is separate from a variable outside with the same name.",
+            """
+def change():
+    x = 5
+    print("inside", x)
+
+x = 10
+change()
+print("outside", x)
+            """,
+            """
+inside 5
+outside 10
+            """,
+        )
+    ),
     "exercises": [
         exercise(
             "def-1", "Add two numbers",
-            "Write <code>add(a, b)</code> that returns the sum of a and b.",
-            "def add(a, b):\n    # return the sum\n    pass\n",
+            "Write the function yourself. The tests call it for you.",
+            """# 1. Define a function called add that takes two parameters: a and b
+# 2. Inside it, return the sum of a and b
+""",
             [
                 case([], "5", call="print(add(2, 3))"),
                 case([], "0", call="print(add(-1, 1))"),
+                case([], "3.0", call="print(add(2.5, 0.5))"),
             ],
         ),
         exercise(
             "def-2", "Even or odd",
-            "Write <code>is_even(n)</code> that returns <code>True</code> if n is even, "
-            "otherwise <code>False</code>.",
-            "def is_even(n):\n    pass\n",
+            "Return a bool. Do not print inside the function.",
+            """# 1. Define a function called is_even that takes one parameter: n
+# 2. Return True if n divided by 2 leaves remainder 0
+# 3. Otherwise return False
+""",
             [
                 case([], "True False", call="print(is_even(4), is_even(7))"),
                 case([], "True", call="print(is_even(0))"),
             ],
         ),
+        exercise(
+            "def-3", "Greeting with a default",
+            "The function must return the text, not print it.",
+            """# 1. Define a function called greet with parameters name and greeting
+#    Give greeting the default value "Hello"
+# 2. Return the text: <greeting>, <name>!
+#    Example: Hello, Ravi!
+""",
+            [
+                case([], "Hello, Ravi!", call='print(greet("Ravi"))'),
+                case([], "Namaste, Meera!", call='print(greet("Meera", "Namaste"))'),
+            ],
+        ),
+        exercise(
+            "def-4", "Largest of three",
+            "Do not use <code>max()</code>.",
+            """# 1. Define a function called largest that takes a, b and c
+# 2. Create a variable called best and set it to a
+# 3. If b is bigger than best, set best to b
+# 4. If c is bigger than best, set best to c
+# 5. Return best
+""",
+            [
+                case([], "9", call="print(largest(3, 9, 5))"),
+                case([], "10", call="print(largest(10, 2, 2))"),
+                case([], "7", call="print(largest(1, 2, 7))"),
+            ],
+        ),
+        exercise(
+            "def-5", "Count vowels",
+            "The word will be all lowercase. Combine a function with a loop.",
+            """# 1. Define a function called count_vowels that takes one parameter: word
+# 2. Create a variable called count and set it to 0
+# 3. Loop through each letter of word
+# 4. If the letter is in "aeiou", add 1 to count
+# 5. Return count
+""",
+            [
+                case([], "5", call='print(count_vowels("education"))'),
+                case([], "0", call='print(count_vowels("sky"))'),
+                case([], "4", call='print(count_vowels("queue"))'),
+            ],
+        ),
+        exercise(
+            "def-6", "Prime check",
+            "A prime number is greater than 1 and divisible only by 1 and itself.",
+            """# 1. Define a function called is_prime that takes one parameter: n
+# 2. If n is less than 2, return False
+# 3. Loop i through the numbers from 2 up to n - 1
+# 4.   If n is divisible by i (n % i == 0), return False
+# 5. After the loop ends, return True
+""",
+            [
+                case([], "False True False True", call="print(is_prime(1), is_prime(2), is_prime(9), is_prime(13))"),
+                case([], "True False", call="print(is_prime(97), is_prime(100))"),
+            ],
+        ),
     ],
 }
-
 
 # ---------------------------------------------------------------------------
 # 3. Lesson order (this is the order shown on the site)

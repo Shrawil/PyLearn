@@ -43,7 +43,7 @@ textarea:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{
 .auth ul{color:var(--bad);font-size:.9rem;padding-left:18px}.helptext{font-size:.85rem;opacity:.8}
 .res li{margin:8px 0}.res small{opacity:.8}
 </style></head><body>
-<nav><div class="wrap"><a class="brand" href="{% url 'home' %}">PyLearn <strong>V2</strong></a>
+<nav><div class="wrap"><a class="brand" href="{% url 'home' %}">PyLearn</a>
 <a href="{% url 'resources' %}">Resources</a>
 {% if user.is_authenticated %}<span>{{ user.username }}</span>
 <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>

@@ -9,7 +9,7 @@ class Progress(models.Model):
         unique_together = ("user", "exercise_id")
 
 class Resource(models.Model):
-    KINDS = [("exercise", "Exercise"), ("course", "Course"), ("certificate", "Certificate"), ("other", "Other")]
+    KINDS = [("practice", "Practice"), ("course", "Course"), ("certificate", "Certificate"), ("other", "Other")]
     title = models.CharField(max_length=150)
     url = models.URLField()
     kind = models.CharField(max_length=12, choices=KINDS, default="course")

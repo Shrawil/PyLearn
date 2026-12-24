@@ -1,52 +1,858 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Python Step by Step{% endblock %}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#EDF1EE;--ink:#1B2A41;--hl:#FFD23F;--ok:#0F766E;--bad:#B42318;--line:#C9D3CD;--card:#fff}
-*{box-sizing:border-box}
-body{margin:0;font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--paper);
-background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-nav{background:var(--ink);color:#fff}
-nav .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
-nav a,nav button{color:#fff;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:0}
-nav .brand{font-weight:800;font-size:1.15rem;margin-right:auto}
-nav a:hover,nav button:hover{text-decoration:underline}
-nav form{margin:0}
-main{padding:32px 0 64px}
-h1{font-size:2.3rem;line-height:1.1;font-weight:800;margin:0 0 .4em}
-h2{font-size:1.3rem;margin:1.6em 0 .5em}
-a{color:var(--ink)}
-code,pre,textarea,.out{font-family:"JetBrains Mono",monospace;font-size:.9rem}
-code{background:#fff;border:1px solid var(--line);padding:1px 5px;border-radius:3px}
-pre{background:var(--ink);color:#F4F7F5;padding:14px 16px;border-radius:6px;overflow-x:auto}
-.panel{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:18px 20px;margin:18px 0}
-.bar{height:14px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--hl)}
-.lessons a{display:flex;justify-content:space-between;gap:16px;align-items:center;text-decoration:none;
-background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:14px 18px;margin:12px 0}
-.lessons a:hover{background:var(--hl)}
-.lessons b{font-size:1.1rem}.lessons small{display:block;opacity:.75}
-.tag{white-space:nowrap;font-weight:600}.tag.full{background:var(--hl);padding:2px 10px;border-radius:12px}
-.ex.done{border-color:var(--ok)}
-.ex .badge{display:none;color:var(--ok);font-weight:800}.ex.done .badge{display:inline}
-textarea{width:100%;min-height:150px;padding:12px;border:2px solid var(--ink);border-radius:6px;background:#FBFCFB;resize:vertical;tab-size:4}
-textarea:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
-.btn,button.btn{font:600 1rem "Bricolage Grotesque",sans-serif;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:7px 16px;border-radius:6px;cursor:pointer;margin:8px 8px 0 0;display:inline-block;text-decoration:none}
-.btn.main{background:var(--ink);color:#fff}
-.out{white-space:pre-wrap;background:#fff;border:2px dashed var(--line);border-radius:6px;padding:10px 12px;margin-top:10px;min-height:2.6em}
-.out.good{border-color:var(--ok);color:var(--ok)}.out.bad{border-color:var(--bad);color:var(--bad)}
-.auth input{display:block;width:100%;padding:8px;margin:4px 0 12px;border:2px solid var(--ink);border-radius:6px;font:inherit}
-.auth ul{color:var(--bad);font-size:.9rem;padding-left:18px}.helptext{font-size:.85rem;opacity:.8}
-.res li{margin:8px 0}.res small{opacity:.8}
-</style></head><body>
-<nav><div class="wrap"><a class="brand" href="{% url 'home' %}">PyLearn</a>
-<a href="{% url 'resources' %}">Resources</a>
-{% if user.is_authenticated %}<span>{{ user.username }}</span>
-<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>
-{% else %}<a href="{% url 'login' %}">Log in</a>{% endif %}</div></nav>
-<main><div class="wrap">{% block content %}{% endblock %}</div></main>
-</body></html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Python Step by Step{% endblock %}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        /* ========================================
+           1. ROOT VARIABLES
+        ======================================== */
+
+        :root {
+            --paper: #EDF1EE;
+            --ink: #1B2A41;
+            --highlight: #FFD23F;
+
+            --success: #0F766E;
+            --danger: #B42318;
+
+            --line: #C9D3CD;
+            --card: #FFFFFF;
+
+            --surface: rgba(205, 214, 209, 0.48);
+            --surface-border: rgba(27, 42, 65, 0.08);
+
+            --radius: 8px;
+            --transition: 180ms ease;
+
+            --nav-bg: #1B2A41;
+            --code-bg: #1B2A41;
+            --code-text: #F4F7F5;
+        }
+
+        /* ========================================
+        DARK THEME
+        ======================================== */
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+
+            --paper: #111827;
+            --ink: #E5EAF2;
+            --hl: #FFD23F;
+
+            --line: #293548;
+            --card: #1C2738;
+
+            --surface: rgba(30, 41, 59, 0.82);
+            --surface-border: rgba(255, 255, 255, 0.08);
+
+            --nav-bg: #0B1220;
+            --code-bg: #0B1220;
+            --code-text: #E5EAF2;
+        }
+
+        /* Theme-specific elements */
+
+        :root[data-theme="dark"] nav {
+            background: var(--nav-bg);
+        }
+
+        :root[data-theme="dark"] pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+        }
+
+        :root[data-theme="dark"] a {
+            color: #B9D5FF;
+        }
+
+        :root[data-theme="dark"] a:hover {
+            color: var(--hl);
+        }
+
+        :root[data-theme="dark"] code,
+        :root[data-theme="dark"] textarea,
+        :root[data-theme="dark"] .out,
+        :root[data-theme="dark"] .auth input {
+            background: #172235;
+            color: var(--ink);
+            border-color: var(--line);
+        }
+
+        :root[data-theme="dark"] .panel,
+        :root[data-theme="dark"] .lessons a,
+        :root[data-theme="dark"] .btn {
+            background: var(--card);
+            color: var(--ink);
+            border-color: var(--line);
+        }
+
+        :root[data-theme="dark"] .lessons a:hover {
+            background: #344258;
+        }
+
+        :root[data-theme="dark"] .btn.main {
+            background: var(--hl);
+            color: #111827;
+            border-color: var(--hl);
+        }
+
+        :root[data-theme="dark"] .tag.full {
+            color: #111827;
+        }
+
+        :root[data-theme="dark"] .refresh-indicator {
+            background: var(--card);
+            border-color: var(--line);
+        }
+
+        :root[data-theme="dark"] .spinner {
+            border-color: var(--line);
+            border-top-color: var(--hl);
+        }
+
+
+        /* ========================================
+           2. GLOBAL STYLES
+        ======================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+
+            font: 17px/1.6 "Bricolage Grotesque", system-ui, sans-serif;
+
+            color: var(--ink);
+            background-color: var(--paper);
+
+            /* Grid paper background */
+            background-image:
+                linear-gradient(var(--line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line) 1px, transparent 1px);
+
+            background-size: 28px 28px;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 760px;
+
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+
+        /* ========================================
+           3. NAVIGATION
+        ======================================== */
+
+        nav {
+            background: var(--ink);
+            color: white;
+        }
+
+        nav .wrap {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+
+            padding-top: 12px;
+            padding-bottom: 12px;
+
+            flex-wrap: wrap;
+        }
+
+        nav a,
+        nav button {
+            padding: 0;
+
+            color: white;
+            background: none;
+            border: none;
+
+            font: inherit;
+            text-decoration: none;
+
+            cursor: pointer;
+        }
+
+        nav .brand {
+            margin-right: auto;
+
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        nav a:hover,
+        nav button:hover {
+            text-decoration: underline;
+        }
+
+        nav form {
+            margin: 0;
+        }
+
+
+        /* ========================================
+           4. MAIN CONTENT SURFACE
+        ======================================== */
+
+        main {
+            padding: 32px 0 64px;
+        }
+
+        .content-surface {
+            padding: 24px;
+
+            background: var(--surface);
+            border: 1px solid var(--surface-border);
+            border-radius: 12px;
+
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        h1 {
+            margin: 0 0 0.4em;
+
+            font-size: 2.3rem;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+
+        h2 {
+            margin: 1.6em 0 0.5em;
+            font-size: 1.3rem;
+        }
+
+
+        /* ========================================
+           5. LINKS & HOVER ANIMATIONS
+        ======================================== */
+
+        a {
+            color: var(--ink);
+        }
+
+        a:not(nav a) {
+            display: inline-block;
+
+            transition:
+                transform var(--transition),
+                color var(--transition),
+                background-color var(--transition);
+        }
+
+        a:not(nav a):hover {
+            transform: scale(1.035);
+            color: #315A85;
+        }
+
+
+        /* ========================================
+           6. CODE & PREVIEW
+        ======================================== */
+
+        code,
+        pre,
+        textarea,
+        .out {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.9rem;
+        }
+
+        code {
+            padding: 1px 5px;
+
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 3px;
+        }
+
+        pre {
+            padding: 14px 16px;
+
+            color: #F4F7F5;
+            background: var(--ink);
+
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+
+        /* ========================================
+           7. PANELS & PROGRESS
+        ======================================== */
+
+        .panel {
+            margin: 18px 0;
+            padding: 18px 20px;
+
+            background: var(--card);
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+        }
+
+        .bar {
+            height: 14px;
+
+            background: white;
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+
+            overflow: hidden;
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+
+            background: var(--highlight);
+        }
+
+
+        /* ========================================
+           8. LESSON LIST
+        ======================================== */
+
+        .lessons a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+
+            margin: 12px 0;
+            padding: 14px 18px;
+
+            background: var(--card);
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+
+            text-decoration: none;
+        }
+
+        .lessons a:hover {
+            background: var(--highlight);
+        }
+
+        .lessons b {
+            font-size: 1.1rem;
+        }
+
+        .lessons small {
+            display: block;
+            opacity: 0.75;
+        }
+
+        .tag {
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .tag.full {
+            padding: 2px 10px;
+
+            background: var(--highlight);
+            border-radius: 12px;
+        }
+
+
+        /* ========================================
+           9. EXERCISES
+        ======================================== */
+
+        .ex.done {
+            border-color: var(--success);
+        }
+
+        .ex .badge {
+            display: none;
+
+            color: var(--success);
+            font-weight: 800;
+        }
+
+        .ex.done .badge {
+            display: inline;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 150px;
+
+            padding: 12px;
+
+            background: #FBFCFB;
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+
+            resize: vertical;
+            tab-size: 4;
+        }
+
+
+        /* ========================================
+           10. BUTTONS
+        ======================================== */
+
+        .btn,
+        button.btn {
+            display: inline-block;
+
+            margin: 8px 8px 0 0;
+            padding: 7px 16px;
+
+            color: var(--ink);
+            background: white;
+
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+
+            font: 600 1rem "Bricolage Grotesque", sans-serif;
+            text-decoration: none;
+
+            cursor: pointer;
+
+            transition:
+                transform var(--transition),
+                background-color var(--transition);
+        }
+
+        .btn:hover,
+        button.btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn.main {
+            color: white;
+            background: var(--ink);
+        }
+
+
+        /* ========================================
+           11. OUTPUT MESSAGES
+        ======================================== */
+
+        .out {
+            min-height: 2.6em;
+
+            margin-top: 10px;
+            padding: 10px 12px;
+
+            white-space: pre-wrap;
+
+            background: white;
+            border: 2px dashed var(--line);
+            border-radius: 6px;
+        }
+
+        .out.good {
+            color: var(--success);
+            border-color: var(--success);
+        }
+
+        .out.bad {
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+
+        /* ========================================
+           12. AUTHENTICATION
+        ======================================== */
+
+        .auth input {
+            display: block;
+            width: 100%;
+
+            margin: 4px 0 12px;
+            padding: 8px;
+
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+
+            font: inherit;
+        }
+
+        .auth ul {
+            padding-left: 18px;
+
+            color: var(--danger);
+            font-size: 0.9rem;
+        }
+
+        .helptext {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+
+        /* ========================================
+           13. RESOURCES
+        ======================================== */
+
+        .res li {
+            margin: 8px 0;
+        }
+
+        .res small {
+            opacity: 0.8;
+        }
+
+
+        /* ========================================
+           14. FOCUS & ACCESSIBILITY
+        ======================================== */
+
+        textarea:focus-visible,
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible {
+            outline: 3px solid var(--highlight);
+            outline-offset: 2px;
+        }
+
+
+        /* ========================================
+           15. PULL-TO-REFRESH INDICATOR
+        ======================================== */
+
+        .refresh-indicator {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            z-index: 1000;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 42px;
+            height: 42px;
+
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+
+            opacity: 0;
+            pointer-events: none;
+
+            transform: translate(-50%, -65px);
+
+            transition:
+                opacity 180ms ease,
+                transform 180ms ease;
+        }
+
+        .refresh-indicator.visible {
+            opacity: 1;
+        }
+
+        .refresh-indicator.ready .spinner {
+            animation: spin 0.7s linear infinite;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+
+            border: 3px solid var(--line);
+            border-top-color: var(--ink);
+            border-radius: 50%;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        /* ========================================
+           16. MOBILE RESPONSIVENESS
+        ======================================== */
+
+        @media (max-width: 600px) {
+            body {
+                font-size: 16px;
+            }
+
+            .wrap {
+                padding: 0 14px;
+            }
+
+            main {
+                padding-top: 20px;
+            }
+
+            .content-surface {
+                padding: 16px;
+                border-radius: 9px;
+            }
+
+            h1 {
+                font-size: 1.9rem;
+            }
+
+            nav .wrap {
+                gap: 12px;
+            }
+
+            .lessons a {
+                padding: 12px;
+            }
+        }
+
+
+        /* ========================================
+           17. REDUCED MOTION
+        ======================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+/* Theme toggle */
+
+        nav .theme-toggle {
+            width: 36px;
+            height: 36px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 50%;
+
+            font-size: 1.2rem;
+
+            transition: background-color 180ms ease,
+                        transform 180ms ease;
+        }
+
+        nav .theme-toggle:hover {
+            background: rgba(255,255,255,0.15);
+            transform: rotate(15deg);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Pull-to-refresh indicator -->
+    <div class="refresh-indicator" id="refreshIndicator" aria-hidden="true">
+        <div class="spinner"></div>
+    </div>
+
+
+    <!-- Navigation -->
+    <nav>
+        <div class="wrap">
+
+            <a class="brand" href="{% url 'home' %}">
+                PyLearn
+            </a>
+
+            <button
+                type="button"
+                id="themeToggle"
+                class="theme-toggle"
+                aria-label="Switch to dark mode"
+            >
+                ☾
+            </button>
+            
+            <a href="{% url 'resources' %}">
+                Resources
+            </a>
+
+            {% if user.is_authenticated %}
+
+                <span>{{ user.username }}</span>
+
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button>Log out</button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Log in</a>
+
+            {% endif %}
+
+        </div>
+    </nav>
+
+
+    <!-- Main content -->
+    <main>
+        <div class="wrap">
+
+            <div class="content-surface">
+                {% block content %}
+                {% endblock %}
+            </div>
+
+        </div>
+    </main>
+
+
+    <!-- Pull-to-refresh functionality -->
+    <script>
+        (() => {
+            const indicator = document.getElementById("refreshIndicator");
+
+            let startY = 0;
+            let pullDistance = 0;
+            let pulling = false;
+
+            const threshold = 85;
+            const maxPull = 110;
+
+            function hideIndicator() {
+                indicator.classList.remove("visible", "ready");
+                indicator.style.transform = "translate(-50%, -65px)";
+            }
+
+            document.addEventListener("touchstart", (event) => {
+                if (window.scrollY > 0) return;
+
+                startY = event.touches[0].clientY;
+                pullDistance = 0;
+                pulling = true;
+
+            }, { passive: true });
+
+
+            document.addEventListener("touchmove", (event) => {
+                if (!pulling) return;
+
+                const currentY = event.touches[0].clientY;
+                pullDistance = currentY - startY;
+
+                if (pullDistance <= 0) {
+                    pulling = false;
+                    hideIndicator();
+                    return;
+                }
+
+                if (window.scrollY > 0) {
+                    pulling = false;
+                    hideIndicator();
+                    return;
+                }
+
+                event.preventDefault();
+
+                const distance = Math.min(pullDistance * 0.55, maxPull);
+
+                indicator.classList.add("visible");
+                indicator.style.transform =
+                    `translate(-50%, ${distance - 65}px)`;
+
+                indicator.classList.toggle(
+                    "ready",
+                    pullDistance >= threshold
+                );
+
+            }, { passive: false });
+
+
+            document.addEventListener("touchend", () => {
+                if (!pulling) return;
+
+                if (pullDistance >= threshold) {
+                    indicator.classList.add("visible", "ready");
+
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 350);
+
+                } else {
+                    hideIndicator();
+                }
+
+                pulling = false;
+                pullDistance = 0;
+
+            }, { passive: true });
+
+            document.addEventListener("touchcancel", () => {
+                pulling = false;
+                pullDistance = 0;
+                hideIndicator();
+            }, { passive: true });
+
+        })();
+
+        (() => {
+            const root = document.documentElement;
+            const toggle = document.getElementById("themeToggle");
+
+            // Restore saved preference
+            const savedTheme = localStorage.getItem("pylearn-theme");
+
+            if (savedTheme) {
+                root.dataset.theme = savedTheme;
+            }
+
+            function updateButton() {
+                const isDark = root.dataset.theme === "dark";
+
+                toggle.textContent = isDark ? "☀" : "☾";
+
+                toggle.setAttribute(
+                    "aria-label",
+                    isDark ? "Switch to light mode" : "Switch to dark mode"
+                );
+            }
+
+            updateButton();
+
+            toggle.addEventListener("click", () => {
+                const isDark = root.dataset.theme === "dark";
+
+                const newTheme = isDark ? "light" : "dark";
+
+                root.dataset.theme = newTheme;
+
+                localStorage.setItem("pylearn-theme", newTheme);
+
+                updateButton();
+            });
+        })();
+        
+    </script>
+
+</body>
+</html>
